@@ -26,3 +26,7 @@ create policy "Allow anon read"   on tasks for select using (true);
 create policy "Allow anon insert" on tasks for insert with check (true);
 create policy "Allow anon update" on tasks for update using (true) with check (true);
 create policy "Allow anon delete" on tasks for delete using (true);
+
+-- 4. 授予 anon 角色对 tasks 表的基础访问权限（课堂演示用）
+grant usage on schema public to anon;
+grant select, insert, update, delete on public.tasks to anon;
